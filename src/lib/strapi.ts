@@ -1,5 +1,11 @@
 export async function fetchStrapi(path: string, options: RequestInit = {}) {
-  const url = `${process.env.NEXT_PUBLIC_STRAPI_URL}/api${path}`;
+  const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
+  if (!baseUrl) {
+    console.warn(`NEXT_PUBLIC_STRAPI_URL is not defined. Skipping fetch for ${path}`);
+    return null;
+  }
+
+  const url = `${baseUrl}/api${path}`;
   const response = await fetch(url, {
     ...options,
     headers: {
